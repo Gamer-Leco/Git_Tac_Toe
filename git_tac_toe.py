@@ -170,7 +170,7 @@ def jouer_tour():
       continue
 
     choice = input("Tour de " + (player_x if turn == "X" else player_o) + " (" + turn + ") - Choisir une case (1-9) ou Q pour quitter : ")
-    choice = choice.strip()
+    choice = choice.lstrip().rstrip()
 
     if choice.lower() == "q":
       if input("Voulez-vous quitter ? (Y/N) : ").lower() == "y":
