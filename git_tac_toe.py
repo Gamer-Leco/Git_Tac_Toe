@@ -1,8 +1,3 @@
-# Projet : Git_Tac_Toe
-# Auteurs : Ilan, Leo
-# Cours : MA-24
-# Version : 1.0
-
 import random as r
 import os
 import time
@@ -11,6 +6,7 @@ title = "Git tac toe"
 
 def clear_console():
   os.system("cls" if os.name == "nt" else "clear")
+
 
 def start_game():
   global grid, player_x, player_o, turn, mode_play, game_state, score_x, score_o, computer
@@ -61,14 +57,23 @@ def start_game():
   if not player_o:
     player_o = "Joueur 2"
 
-  #jouer_tour()
+  jouer_tour()
+
 
 def check_victoire():
   global game_state, winner
+
   conditions = [
-    [0,1,2],
-    [3,4,5] # continuer (8 en tout)
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
   ]
+
   for condition in conditions:
     a, b, c = condition
 
@@ -80,18 +85,114 @@ def check_victoire():
   if all(cell in ["X", "O"] for cell in grid):
     game_state = "draw"
 
+
 def computer_play():
   available = [i for i in range(9) if grid[i] not in ["X", "O"]]
 
   if available:
     grid[r.choice(available)] = "O"
 
+
 def afficher_grille():
   print("----- Grille -----\n")
 
   for i in range(3):
-    pass # continuer
+    print(" | ".join(grid[i * 3:i * 3 + 3]))
+
+    if i < 2:
+      print("---------")
 
   print()
+
+
+def end_game():
+  global score_x, score_o, grid, turn, game_state
+
+  clear_console()
+  print("----- Fin de partie -----\n")
+  print("Score :")
+  print("X - " + str(score_x))
+  print("O - " + str(score_o))
+
+  if input("\nRecommencer ? (Y/N) : ").lower() == "y":
+    grid = [str(i) for i in range(1, 10)]
+    turn = r.choice(["X", "O"])
+    game_state = "running"
+    jouer_tour()
+  else:
+    clear_console()
+    print("Merci d'avoir joué à " + title + " !")
+
+
+def jouer_tour():
+  global turn, game_state, score_x, score_o
+
+  while True:
+    clear_console()
+    afficher_grille()
+
+    print("Score : X - " + str(score_x) + " / O - " + str(score_o))
+    print("Joueurs : X - " + player_x + " / O - " + player_o)
+    print()
+
+    if game_state == "win":
+      print("Victoire de " + (player_x if winner == "X" else player_o) + " (" + winner + ") !")
+
+      if winner == "X":
+        score_x += 1
+      else:
+        score_o += 1
+
+      input("\nAppuyez sur <Enter> pour continuer...")
+      end_game()
+      return
+
+    if game_state == "draw":
+      print("Match nul !")
+      input("\nAppuyez sur <Enter> pour continuer...")
+      end_game()
+      return
+
+    if computer and turn == "O":
+      print("L'ordinateur réfléchit...")
+      time.sleep(1)
+      computer_play()
+      check_victoire()
+
+      if game_state == "running":
+        turn = "X"
+
+      continue
+
+    choice = input("Tour de " + (player_x if turn == "X" else player_o) + " (" + turn + ") - Choisir une case (1-9) ou Q pour quitter : ")
+    choice = choice.strip()
+
+    if choice.lower() == "q":
+      if input("Voulez-vous quitter ? (Y/N) : ").lower() == "y":
+        end_game()
+        return
+      continue
+
+    if not choice.isdigit() or int(choice) < 1 or int(choice) > 9:
+      print("\n[ERREUR] Position invalide !")
+      time.sleep(1.5)
+      continue
+
+    position = int(choice) - 1
+
+    print("\n[INFO] Vous avez choisi la case "+choice+".")
+    time.sleep(1)
+
+    if grid[position] in ["X", "O"]:
+      print("\n[ERREUR] Cette case est déjà occupée !")
+      time.sleep(1.5)
+      continue
+ 
+    grid[position] = turn
+    check_victoire()
+
+    if game_state == "running":
+      turn = "O" if turn == "X" else "X"
+
 
 start_game()
