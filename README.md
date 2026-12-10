@@ -11,3 +11,9 @@
     - Il signifie qu'on se trouve actuellement sur cette branche (main)
 - Que vous indique maintenant la première ligne de `git status` ?
     - Elle indique `On branch victoire`
+- Où se trouvent les étiquettes `main`, `origin/main`, `victoire` ?
+    - Dans des commits
+    - * ba293a7 (origin/victoire, victoire) modification fonctions de victoires (+ check grille pleine)
+    - * e01f3e9 (HEAD -> main, origin/main, origin/HEAD) questions répondues git status premiere ligne nouvelle branche
+- Combien de commits la branche `victoire` a-t-elle d'avance sur `main` ?
+    - (`git rev-list --count main..victoire`) -> 1
