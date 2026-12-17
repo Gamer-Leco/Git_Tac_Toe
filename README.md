@@ -24,3 +24,7 @@
 - Sur la page principale, le fichier git_tac_toe.py contient-il vos conditions de
 victoire ? Pourquoi ?
     - Non, on se trouve sur la branche `main` et pas `victoire`.
+- Combien de commits contient la PR ?
+    - 4
+- Dans Files changed, que signifient les lignes en vert et en rouge ?
+    - On voit les lignes modifiés entre les deux branches et on voit ce qui a été ajouté (vert) et enlevé (rouge).
