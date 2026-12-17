@@ -65,12 +65,6 @@ def start_game():
   jouer_tour()
 
 
-def grille_pleine(): # condition de grille pleine
-  if all(cell in ["X", "O"] for cell in grid):
-    return True
-  else:
-    return False
-
 def check_victoire(player):
   conditions = [
     [0, 1, 2],
@@ -128,7 +122,9 @@ def end_game():
 
 
 def jouer_tour():
-  global turn, game_state, score_x, score_o, winner
+  global turn, game_state, score_x, score_o, winner, coups
+
+  if not coups: coups = 0
 
   while True:
     clear_console()
@@ -193,14 +189,16 @@ def jouer_tour():
  
     grid[position] = turn
 
+    coups += 1
+
     if check_victoire(turn):
       game_state = "win"
       winner = turn
-    if grille_pleine() and game_state != "win":
+
+    if coups == 9 and game_state != "win":
       game_state = "draw"
 
     if game_state == "running":
       turn = "O" if turn == "X" else "X"
-
 
 start_game()
