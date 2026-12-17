@@ -21,8 +21,7 @@
     - Car la branche est distincte de la principale, il y en a plusieurs, il faut donc spécifier sur quelle branche on veut push: `git push -u origin victoire`
 - Notez les lignes qui commencent par `remote:` dans la réponse de Git:
     - `remote: Resolving deltas: 100% (1/1), done.`
-- Sur la page principale, le fichier git_tac_toe.py contient-il vos conditions de
-victoire ? Pourquoi ?
+- Sur la page principale, le fichier git_tac_toe.py contient-il vos conditions de victoire ? Pourquoi ?
     - Non, on se trouve sur la branche `main` et pas `victoire`.
 - Combien de commits contient la PR ?
     - 4
@@ -34,3 +33,13 @@ victoire ? Pourquoi ?
     - Non, ça se trouve dans la même PR.
 - Sur la page principale du dépôt, le fichier tictactoe.py de main contient-il maintenant les conditions de victoire ?
     - Oui
+- Combien de cases parcourt la fonction `grille_pleine()` à chaque appel ?
+    - 9 cases
+- Combien de fois est-elle appelée pendant une partie ?
+    - 9 fois pour l'instant
+- Combien de coups au maximum peut durer une partie de tic tac toe ?
+    - 9
+- Votre programme sait-il déjà combien de coups ont été joués ? Si non, comment pourrait-il le savoir sans parcourir la grille ?
+    - Non, on pourrait utiliser une variable qui diminue ou augmente.
+- Avez-vous encore besoin de `grille_pleine()` si vous connaissez le nombre de coups joués ?
+    - Bien sûr que non, car lorsque la variable atteindra 0 ou 9, selon l'utilisation, on saura que la grille est pleine car 9 coups pour 9 cases de la grille.
