@@ -20,7 +20,7 @@
 - Décrivez brièvement, avec vos propres mots, pourquoi Git refuse.
     - Car la branche est distincte de la principale, il y en a plusieurs, il faut donc spécifier sur quelle branche on veut push: `git push -u origin victoire`
 - Notez les lignes qui commencent par `remote:` dans la réponse de Git:
-    - <h1>?
+    - `remote: Resolving deltas: 100% (1/1), done.`
 - Sur la page principale, le fichier git_tac_toe.py contient-il vos conditions de
 victoire ? Pourquoi ?
     - Non, on se trouve sur la branche `main` et pas `victoire`.
