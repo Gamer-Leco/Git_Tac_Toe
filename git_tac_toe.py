@@ -65,7 +65,7 @@ def start_game():
   jouer_tour()
 
 
-def grille_pleine():
+def grille_pleine(): # condition de grille pleine
   if all(cell in ["X", "O"] for cell in grid):
     return True
   else:
