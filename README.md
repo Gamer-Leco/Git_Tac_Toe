@@ -32,3 +32,5 @@ victoire ? Pourquoi ?
     - Elles sont en remote et donc pas encore à jour du côté du développeur B.
 - Que constatez-vous ? Avez-vous dû créer une nouvelle PR ?
     - Non, ça se trouve dans la même PR.
+- Sur la page principale du dépôt, le fichier tictactoe.py de main contient-il maintenant les conditions de victoire ?
+    - Oui
