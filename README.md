@@ -28,3 +28,5 @@ victoire ? Pourquoi ?
     - 4
 - Dans Files changed, que signifient les lignes en vert et en rouge ?
     - On voit les lignes modifiés entre les deux branches et on voit ce qui a été ajouté (vert) et enlevé (rouge).
+- Dans la liste de `git branch -a`, quelle différence faites-vous entre `victoire` et `origin/victoire` ?
+    - Elles sont en remote et donc pas encore à jour du côté du développeur B.
