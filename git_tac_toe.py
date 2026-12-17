@@ -65,9 +65,13 @@ def start_game():
   jouer_tour()
 
 
-def check_victoire():
-  global game_state, winner
+def grille_pleine():
+  if all(cell in ["X", "O"] for cell in grid):
+    return True
+  else:
+    return False
 
+def check_victoire(player):
   conditions = [
     [0, 1, 2],
     [3, 4, 5],
@@ -78,17 +82,11 @@ def check_victoire():
     [0, 4, 8],
     [2, 4, 6]
   ]
-
   for condition in conditions:
     a, b, c = condition
-
-    if grid[a] == grid[b] == grid[c]:
-      winner = grid[a]
-      game_state = "win"
-      return
-
-  if all(cell in ["X", "O"] for cell in grid):
-    game_state = "draw"
+    if grid[a] == grid[b] == grid[c] and grid[a] == player:
+      return True
+  return False
 
 
 def computer_play():
@@ -130,7 +128,7 @@ def end_game():
 
 
 def jouer_tour():
-  global turn, game_state, score_x, score_o
+  global turn, game_state, score_x, score_o, winner
 
   while True:
     clear_console()
@@ -194,7 +192,12 @@ def jouer_tour():
       continue
  
     grid[position] = turn
-    check_victoire()
+
+    if check_victoire(turn):
+      game_state = "win"
+      winner = turn
+    if grille_pleine():
+      game_state = "draw"
 
     if game_state == "running":
       turn = "O" if turn == "X" else "X"
