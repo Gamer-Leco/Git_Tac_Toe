@@ -86,7 +86,7 @@ def check_victoire(player):
     a, b, c = condition
     if grid[a] == grid[b] == grid[c] and grid[a] == player:
       return True
-  return False
+  return False #check la victoire avec les conditions pre-définies
 
 
 def computer_play():
