@@ -13,8 +13,8 @@
     - Elle indique `On branch victoire`
 - Où se trouvent les étiquettes `main`, `origin/main`, `victoire` ?
     - Dans des commits
-    - * ba293a7 (origin/victoire, victoire) modification fonctions de victoires (+ check grille pleine)
-    - * e01f3e9 (HEAD -> main, origin/main, origin/HEAD) questions répondues git status premiere ligne nouvelle branche
+    - \* ba293a7 (origin/victoire, victoire) modification fonctions de victoires (+ check grille pleine)
+    - \* e01f3e9 (HEAD -> main, origin/main, origin/HEAD) questions répondues git status premiere ligne nouvelle branche
 - Combien de commits la branche `victoire` a-t-elle d'avance sur `main` ?
     - (`git rev-list --count main..victoire`) -> 1
 - Décrivez brièvement, avec vos propres mots, pourquoi Git refuse.
@@ -43,3 +43,16 @@
     - Non, on pourrait utiliser une variable qui diminue ou augmente.
 - Avez-vous encore besoin de `grille_pleine()` si vous connaissez le nombre de coups joués ?
     - Bien sûr que non, car lorsque la variable atteindra 0 ou 9, selon l'utilisation, on saura que la grille est pleine car 9 coups pour 9 cases de la grille.
+- Combien de lignes fait-elle ? Voyez-vous des morceaux de code presque identiques répétés plusieurs fois ?
+    - Environ 15 lignes. Non, pas de morceaux de codes presque identiques.
+- Combien d'alignements gagnants existe-t-il sur une grille 3 × 3 ?
+    - 8 : `1-2-3` `4-5-6` `7-8-9` `1-4-7` `2-5-8` `3-6-9` `1-5-9` `3-5-7`
+- Après un coup, tous ces alignements peuvent-ils avoir changé ? Lesquels faut-il vraiment vérifier si le joueur vient de jouer la case 5 ? La case 1 ? La case 2 ?
+    - En soi, oui, car il n'est plus nécessaire de tout vérifier.
+    - Case 5 : `4-5-6` `2-5-8` `1-5-9` `3-5-7`
+    - Case 1 : `1-2-3` `1-4-7` `1-5-9`
+    - Case 2 : `1-2-3` `2-5-8`
+- Faut-il vérifier les alignements pour les deux joueurs, ou seulement pour celui qui vient de jouer ?
+    - Non, il faut seulement vérifier les alignements pour le joueur qui vient de jouer avec sa position.
+- Quelle que soit la case jouée, combien d'alignements faut-il vérifier au maximum après un coup ?
+    - 4 au maximum

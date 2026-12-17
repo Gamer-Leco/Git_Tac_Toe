@@ -65,29 +65,35 @@ def start_game():
   jouer_tour()
 
 
-def check_victoire(player):
+def check_victoire(player, pos):
+  pos = int(pos)
   conditions = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6]
+    (0, 1, 2),
+    (3, 4, 5),
+    (6, 7, 8),
+    (0, 3, 6),
+    (1, 4, 7),
+    (2, 5, 8),
+    (0, 4, 8),
+    (2, 4, 6)
   ]
-  for condition in conditions:
-    a, b, c = condition
-    if grid[a] == grid[b] == grid[c] and grid[a] == player:
-      return True
-  return False #check la victoire avec les conditions pre-définies
-
+  if grid.count(player) >= 3:
+    for a, b, c in conditions:
+      if pos in (a, b, c) and grid[a] == grid[b] == grid[c] == player:
+        return True
+  return False
 
 def computer_play():
+  global coups
   available = [i for i in range(9) if grid[i] not in ["X", "O"]]
 
   if available:
-    grid[r.choice(available)] = "O"
+    coups += 1
+    choice = r.choice(available)
+    print("\n[INFO] L'ordinateur a choisi la case "+str(choice+1)+".")
+    time.sleep(1)
+    grid[choice] = "O"
+    return choice
 
 
 def afficher_grille():
@@ -124,7 +130,7 @@ def end_game():
 def jouer_tour():
   global turn, game_state, score_x, score_o, winner, coups
 
-  if not coups: coups = 0
+  coups = 0
 
   while True:
     clear_console()
@@ -155,9 +161,12 @@ def jouer_tour():
     if computer and turn == "O":
       print("L'ordinateur réfléchit...")
       time.sleep(1)
-      computer_play()
-      check_victoire()
-
+      position = computer_play()
+      if check_victoire(turn, position):
+        game_state = "win"
+        winner = turn
+      if coups == 9 and game_state != "win":
+        game_state = "draw"
       if game_state == "running":
         turn = "X"
 
@@ -179,19 +188,19 @@ def jouer_tour():
 
     position = int(choice) - 1
 
-    print("\n[INFO] Vous avez choisi la case "+choice+".")
-    time.sleep(1)
-
     if grid[position] in ["X", "O"]:
       print("\n[ERREUR] Cette case est déjà occupée !")
       time.sleep(1.5)
       continue
+
+    print("\n[INFO] Le joueur "+turn+" a choisi la case "+choice+".")
+    time.sleep(1)
  
     grid[position] = turn
 
     coups += 1
 
-    if check_victoire(turn):
+    if check_victoire(turn, position):
       game_state = "win"
       winner = turn
 
