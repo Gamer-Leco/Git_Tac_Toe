@@ -196,7 +196,7 @@ def jouer_tour():
     if check_victoire(turn):
       game_state = "win"
       winner = turn
-    if grille_pleine():
+    if grille_pleine() and game_state != "win":
       game_state = "draw"
 
     if game_state == "running":
