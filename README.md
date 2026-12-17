@@ -30,3 +30,5 @@ victoire ? Pourquoi ?
     - On voit les lignes modifiés entre les deux branches et on voit ce qui a été ajouté (vert) et enlevé (rouge).
 - Dans la liste de `git branch -a`, quelle différence faites-vous entre `victoire` et `origin/victoire` ?
     - Elles sont en remote et donc pas encore à jour du côté du développeur B.
+- Que constatez-vous ? Avez-vous dû créer une nouvelle PR ?
+    - Non, ça se trouve dans la même PR.
