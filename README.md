@@ -17,3 +17,10 @@
     - * e01f3e9 (HEAD -> main, origin/main, origin/HEAD) questions répondues git status premiere ligne nouvelle branche
 - Combien de commits la branche `victoire` a-t-elle d'avance sur `main` ?
     - (`git rev-list --count main..victoire`) -> 1
+- Décrivez brièvement, avec vos propres mots, pourquoi Git refuse.
+    - Car la branche est distincte de la principale, il y en a plusieurs, il faut donc spécifier sur quelle branche on veut push: `git push -u origin victoire`
+- Notez les lignes qui commencent par `remote:` dans la réponse de Git:
+    - <h1>?
+- Sur la page principale, le fichier git_tac_toe.py contient-il vos conditions de
+victoire ? Pourquoi ?
+    - Non, on se trouve sur la branche `main` et pas `victoire`.
